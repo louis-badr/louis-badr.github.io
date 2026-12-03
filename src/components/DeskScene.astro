@@ -11,6 +11,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getImage } from "astro:assets";
 import pdmTitle from "../assets/courses/pdm.webp";
+import deiTitle from "../assets/courses/dei.webp";
 import Pen from "./Pen.astro";
 import NotesList from "./NotesList.astro";
 import NoteArticle from "./NoteArticle.astro";
@@ -69,9 +70,16 @@ const galleryOpen = false;
 const courses = await Promise.all(
   [
     {
+      id: "pdm",
       href: "/slides/pdm/",
       title: "Product Design & Manufacturing",
       image: pdmTitle,
+    },
+    {
+      id: "dei",
+      href: "/slides/dei/",
+      title: "Introduction to Haptics",
+      image: deiTitle,
     },
   ].map(async (c) => ({
     ...c,
@@ -132,7 +140,7 @@ const courses = await Promise.all(
 
     <!-- Printed course slides, a strip of masking tape labelling them -->
     {courses.map((c) => (
-      <div class="course" role="region" aria-label="Course slides">
+      <div class={`course course-${c.id}`} role="region" aria-label="Course slides">
         <img
           class="slide"
           src={c.src}
@@ -610,6 +618,13 @@ const courses = await Promise.all(
       calc(var(--cm) * 0.25) calc(var(--cm) * 0.35) calc(var(--cm) * 0.45)
         rgb(0 0 0 / 0.45);
     transition: translate 0.6s ease;
+  }
+
+  /* A second stack laid on the first one, a little higher and askew */
+  .course-dei {
+    left: calc(var(--cm) * 13.9);
+    top: calc(var(--cm) * 10.4);
+    rotate: 1.5deg;
   }
 
   .slide {
