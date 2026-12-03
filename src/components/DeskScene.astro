@@ -148,10 +148,13 @@ const courses = await Promise.all(
           decoding="async"
           draggable="false"
         />
-        <span class="tape" aria-hidden="true">course slides</span>
+        <span class="tape" aria-hidden="true">
+          <span class="tape-desk">course slides</span>
+          <span class="tape-name">{c.title}</span>
+        </span>
         <a
           href={c.href}
-          class="open"
+          class="open open-course"
           aria-label={`${c.title}: course slides`}
         ></a>
       </div>
@@ -311,7 +314,8 @@ const courses = await Promise.all(
     z-index: 5;
   }
 
-  .mat:not([data-view="desk"]) .open {
+  .mat:not([data-view="desk"]) .open:not(.open-course),
+  .mat:not([data-view="desk"], [data-view="courses"]) .open-course {
     display: none;
   }
 
@@ -358,6 +362,23 @@ const courses = await Promise.all(
 
   .mat[data-view="prints"] .course {
     translate: calc(var(--cm) * -50) 0;
+  }
+
+  /* Looking at the course slides: everything else is pushed off the mat */
+  .mat[data-view="courses"] .notebook {
+    translate: calc(var(--cm) * -50) 0;
+  }
+
+  .mat[data-view="courses"] .desk-pen {
+    translate: 0 calc(var(--cm) * 45);
+  }
+
+  .mat[data-view="courses"] .prints {
+    translate: 0 calc(var(--cm) * -45);
+  }
+
+  .mat[data-view="courses"] .course {
+    z-index: 6;
   }
 
   /* The hard cover sticks out a few millimetres at the sides */
@@ -495,6 +516,7 @@ const courses = await Promise.all(
     top: calc(var(--cm) * -0.6);
     width: calc(var(--cm) * 13);
     height: calc(var(--cm) * 13);
+    transition: translate 0.6s ease;
   }
 
   /* Looking at the photos: the prints come over everything else */
@@ -617,7 +639,10 @@ const courses = await Promise.all(
       calc(var(--cm) * 0.13) calc(var(--cm) * 0.14) 0 #1b2250,
       calc(var(--cm) * 0.25) calc(var(--cm) * 0.35) calc(var(--cm) * 0.45)
         rgb(0 0 0 / 0.45);
-    transition: translate 0.6s ease;
+    transition:
+      translate 0.6s ease,
+      scale 0.6s ease,
+      rotate 0.6s ease;
   }
 
   /* A second stack laid on the first one, a little higher and askew */
@@ -654,6 +679,16 @@ const courses = await Promise.all(
     line-height: 1.4;
     white-space: nowrap;
     filter: drop-shadow(0 calc(var(--cm) * 0.03) calc(var(--cm) * 0.03) rgb(0 0 0 / 0.3));
+  }
+
+  /* On the desk the tape says what the stacks are; laid out, which course */
+  .tape-name,
+  .mat[data-view="courses"] .tape-desk {
+    display: none;
+  }
+
+  .mat[data-view="courses"] .tape-name {
+    display: inline;
   }
 
   /* A soft sheen on the paper, catching the lamp */

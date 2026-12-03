@@ -9,20 +9,25 @@
 //   no scaling or rotation at all.
 // - Gallery: the notebook and the pen are pushed aside and the prints are
 //   spread out on the mat; one can be picked up to look at it closely.
+// - Courses: a first click on the slide stacks pushes everything else aside
+//   and lays the stacks out side by side; a click on one opens its slides.
+//   This view keeps the desk's address (only a history entry is added).
 //
 // Ways back: the magnifier button, a click beside, Escape, the back button.
 
-type View = "desk" | "notebook" | "prints";
+type View = "desk" | "notebook" | "prints" | "courses";
 
 const PATHS: Record<View, string> = {
   desk: "/desk/",
   notebook: "/notes/",
   prints: "/gallery/",
+  courses: "/desk/",
 };
 const TITLES: Record<View, string> = {
   desk: "Gallery & Notes • Louis Badr",
   notebook: "Notes • Louis Badr",
   prints: "Gallery • Louis Badr",
+  courses: "Course slides • Louis Badr",
 };
 const DURATION = 700; // ms
 const EASE = "cubic-bezier(0.6, 0, 0.25, 1)";
@@ -243,6 +248,52 @@ export function initDeskCamera() {
     if (view() === "prints") spread();
   }
 
+  // ---------- Course stacks laid out side by side ----------
+
+  const courses = [...mat.querySelectorAll<HTMLElement>(".course")];
+
+  /** Lay the stacks out in a grid, straight and as large as the mat allows. */
+  function spreadCourses() {
+    const g = geometry();
+    const cm = mat.clientWidth / (g.w || 1);
+    const n = courses.length;
+    const margin = 1.2;
+    const gap = 1;
+    const W = g.w - 2 * margin;
+    const H = g.h - 2 * margin;
+    const ratio = 16 / 9;
+    // Columns that give the widest slides
+    let cols = 1;
+    let best = 0;
+    for (let c = 1; c <= n; c++) {
+      const rows = Math.ceil(n / c);
+      const w = Math.min((W - (c - 1) * gap) / c, ((H - (rows - 1) * gap) / rows) * ratio);
+      if (w > best) [best, cols] = [w, c];
+    }
+    const rows = Math.ceil(n / cols);
+    const cw = (W - (cols - 1) * gap) / cols;
+    const ch = (H - (rows - 1) * gap) / rows;
+    courses.forEach((c, i) => {
+      const w = c.offsetWidth / cm;
+      const x = margin + (i % cols) * (cw + gap) + cw / 2;
+      const y = margin + Math.floor(i / cols) * (ch + gap) + ch / 2;
+      const dx = x - (c.offsetLeft / cm + w / 2);
+      const dy = y - (c.offsetTop / cm + c.offsetHeight / cm / 2);
+      c.style.translate = `calc(var(--cm) * ${dx}) calc(var(--cm) * ${dy})`;
+      c.style.scale = String(best / w);
+      c.style.rotate = "0deg";
+    });
+  }
+
+  /** Put the stacks back where they lie on the desk. */
+  function gatherCourses() {
+    courses.forEach((c) => {
+      c.style.translate = "";
+      c.style.scale = "";
+      c.style.rotate = "";
+    });
+  }
+
   // ---------- Views ----------
 
   function show(next: View, animate: boolean) {
@@ -254,13 +305,30 @@ export function initDeskCamera() {
     if (next === "notebook" && from !== "notebook") zoomIn(move);
     if (next === "prints") spread();
     else if (from === "prints") gather();
+    if (next === "courses") spreadCourses();
+    else if (from === "courses") gatherCourses();
   }
 
   const go = (next: View) => {
-    if (location.pathname !== PATHS[next])
+    // Leaving the stacks: undo their history entry, the back button stays right
+    if (view() === "courses" && history.state?.view === "courses")
+      return history.back();
+    if (next === "courses")
+      history.pushState({ view: next }, "", location.pathname);
+    else if (location.pathname !== PATHS[next])
       history.pushState({ view: next }, "", PATHS[next]);
     show(next, true);
   };
+
+  // On the desk, a click on a stack lays them all out; once laid out, the
+  // links open the slides
+  courses.forEach((c) =>
+    c.querySelector("a.open")?.addEventListener("click", (e) => {
+      if (view() !== "desk") return;
+      e.preventDefault();
+      go("courses");
+    }),
+  );
 
   mat.querySelector("a.open-notes")?.addEventListener("click", (e) => {
     e.preventDefault();
@@ -311,7 +379,9 @@ export function initDeskCamera() {
     if (e.key === "ArrowLeft") focus(focused < 0 ? total - 1 : focused - 1);
   });
 
-  addEventListener("popstate", () => show(viewOf(location.pathname), true));
+  addEventListener("popstate", () =>
+    show(history.state?.view ?? viewOf(location.pathname), true),
+  );
 
   // Keep things framed when the window changes size
   let size = `${innerWidth}x${innerHeight}`;
@@ -320,6 +390,7 @@ export function initDeskCamera() {
     size = `${innerWidth}x${innerHeight}`;
     if (view() === "notebook") zoomIn(false);
     if (view() === "prints") focused >= 0 ? focus(focused) : spread();
+    if (view() === "courses") spreadCourses();
   });
 
   // Pages opened on the notes or the gallery start there
