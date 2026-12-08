@@ -38,7 +38,7 @@
 <text x="758" y="524">Deep, aching pain</text>
 </g>
 <g fill="#8C9BFF" font-family="osifont,sans-serif">
-<text x="680" y="25" font-size="30">Haptics</text>
+<text x="692" y="25" font-size="30" text-anchor="middle">Haptics</text>
 <text x="490" y="65" font-size="24">Modalities</text>
 <text x="758" y="65" font-size="24">Submodalities</text>
 </g>

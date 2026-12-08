@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="t d">
+<title id="t">Slowly and rapidly adapting responses to a press</title>
+<desc id="d">Schematic: the press rises progressively, holds, then falls progressively. A slowly adapting fibre fires faster during the rise, keeps firing more and more slowly during the hold, and stops after the release. A rapidly adapting fibre fires only while the pressure is changing.</desc>
+<rect width="480" height="360" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<line x1="40" x2="450" y1="92" y2="92" stroke="#e6e6e6"/>
+<line x1="40" x2="450" y1="192" y2="192" stroke="#e6e6e6"/>
+<text x="40.0" y="50.0" font-size="18" fill="#333333" text-anchor="start">Slowly adapting</text>
+<line x1="102.5" x2="102.5" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="116.4" x2="116.4" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="127.0" x2="127.0" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="135.9" x2="135.9" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="143.7" x2="143.7" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.7" x2="150.7" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="158.0" x2="158.0" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="166.0" x2="166.0" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="174.9" x2="174.9" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="184.9" x2="184.9" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="196.1" x2="196.1" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="208.7" x2="208.7" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="223.3" x2="223.3" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="239.9" x2="239.9" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="259.0" x2="259.0" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="280.8" x2="280.8" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="305.4" x2="305.4" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="332.6" x2="332.6" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="378.0" x2="378.0" y1="70" y2="114" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<text x="40.0" y="150.0" font-size="18" fill="#333333" text-anchor="start">Rapidly adapting</text>
+<line x1="98.0" x2="98.0" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="109.4" x2="109.4" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="120.8" x2="120.8" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="132.2" x2="132.2" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="143.6" x2="143.6" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="346.3" x2="346.3" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="357.7" x2="357.7" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="369.1" x2="369.1" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="380.5" x2="380.5" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="391.8" x2="391.8" y1="170" y2="214" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<text x="40.0" y="250.0" font-size="18" fill="#333333" text-anchor="start">Pressure</text>
+<polyline points="40,300 94.7,300 149.3,270 340.7,270 395.3,300 450,300" fill="none" stroke="#333333" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="40" x2="450" y1="318" y2="318" stroke="#666666" stroke-width="1.5"/>
+<text x="245.0" y="345.0" font-size="19" fill="#666666" text-anchor="middle">Time</text>
+</g>
+</svg>

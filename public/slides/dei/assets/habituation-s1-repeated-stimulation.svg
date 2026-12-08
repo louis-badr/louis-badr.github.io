@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-labelledby="t d">
+<title id="t">Habituation of the S1 response to repeated stimulation</title>
+<desc id="d">Approximate values read from Klingner et al. 2014, fig. 3 (left SI, 30 people, 16 one-minute blocks of median nerve stimulation): the BOLD response falls from about 1.6 % to about 0.94 %, roughly 40 % less; linear fit y = 1.66 − 0.051 x.</desc>
+<rect width="480" height="360" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<line x1="86" x2="440" y1="280.0" y2="280.0" stroke="#e6e6e6"/>
+<text x="74.0" y="286.0" font-size="18" fill="#666666" text-anchor="end">0</text>
+<line x1="86" x2="440" y1="210.6" y2="210.6" stroke="#e6e6e6"/>
+<text x="74.0" y="216.6" font-size="18" fill="#666666" text-anchor="end">0.5</text>
+<line x1="86" x2="440" y1="141.1" y2="141.1" stroke="#e6e6e6"/>
+<text x="74.0" y="147.1" font-size="18" fill="#666666" text-anchor="end">1</text>
+<line x1="86" x2="440" y1="71.7" y2="71.7" stroke="#e6e6e6"/>
+<text x="74.0" y="77.7" font-size="18" fill="#666666" text-anchor="end">1.5</text>
+<text x="86.0" y="306.0" font-size="18" fill="#666666" text-anchor="middle">0</text>
+<text x="174.5" y="306.0" font-size="18" fill="#666666" text-anchor="middle">4</text>
+<text x="263.0" y="306.0" font-size="18" fill="#666666" text-anchor="middle">8</text>
+<text x="351.5" y="306.0" font-size="18" fill="#666666" text-anchor="middle">12</text>
+<text x="440.0" y="306.0" font-size="18" fill="#666666" text-anchor="middle">16</text>
+<line x1="86" x2="440" y1="280" y2="280" stroke="#666666" stroke-width="1.5"/>
+<line x1="86" x2="86" y1="30" y2="280" stroke="#666666" stroke-width="1.5"/>
+<line x1="108.1" x2="440.0" y1="56.5" y2="162.8" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="108.1" cy="59.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="130.2" cy="48.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="152.4" cy="60.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="174.5" cy="59.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="196.6" cy="81.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="218.8" cy="103.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="240.9" cy="116.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="263.0" cy="120.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="285.1" cy="125.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="307.2" cy="131.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="329.4" cy="128.6" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="351.5" cy="134.2" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="373.6" cy="141.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="395.8" cy="141.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="417.9" cy="142.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="440.0" cy="149.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="440.0" y="183.4" font-size="19" fill="#333333" text-anchor="end">≈ −40 %</text>
+<text x="263.0" y="340.0" font-size="19" fill="#666666" text-anchor="middle">Time (min)</text>
+<text transform="translate(26 155.0) rotate(-90)" font-size="19" fill="#666666" text-anchor="middle">S1 response (BOLD, %)</text>
+</g>
+</svg>
