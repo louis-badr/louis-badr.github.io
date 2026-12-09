@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" role="img" aria-labelledby="t d">
+<title id="t">A self-generated tap feels weaker</title>
+<desc id="d">Approximate values from Kilteni and Ehrsson 2022 (24 people): the same 2 N tap on the index finger feels like about 1.9 N when it is external and about 1.6 N when the person triggers it with the other hand.</desc>
+<rect width="520" height="420" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<line x1="80" x2="490" y1="340.0" y2="340.0" stroke="#eeeeee"/>
+<text x="68.0" y="346.0" font-size="18" fill="#666666" text-anchor="end" font-weight="normal">0</text>
+<line x1="80" x2="490" y1="215.0" y2="215.0" stroke="#eeeeee"/>
+<text x="68.0" y="221.0" font-size="18" fill="#666666" text-anchor="end" font-weight="normal">1</text>
+<line x1="80" x2="490" y1="90.0" y2="90.0" stroke="#eeeeee"/>
+<text x="68.0" y="96.0" font-size="18" fill="#666666" text-anchor="end" font-weight="normal">2</text>
+<path d="M90,340 V109.0 Q90,105.0 94,105.0 H206 Q210,105.0 210,109.0 V340 Z" fill="#257de0"/>
+<text x="150.0" y="137.0" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">≈ 1.9 N</text>
+<text x="150.0" y="368.0" font-size="18" fill="#333333" text-anchor="middle" font-weight="normal">External tap</text>
+<path d="M280,340 V140.3 Q280,136.3 284,136.3 H396 Q400,136.3 400,140.3 V340 Z" fill="#f47230"/>
+<text x="340.0" y="168.3" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">≈ 1.6 N</text>
+<text x="340.0" y="368.0" font-size="18" fill="#333333" text-anchor="middle" font-weight="normal">Self-generated tap</text>
+<line x1="80" x2="490" y1="90.0" y2="90.0" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="490.0" y="80.0" font-size="17" fill="#333333" text-anchor="end" font-weight="normal">Actual tap: 2 N</text>
+<line x1="80" x2="490" y1="340" y2="340" stroke="#666666" stroke-width="1.5"/>
+<text transform="translate(28 190.0) rotate(-90)" font-size="19" fill="#666666" text-anchor="middle">Perceived force (N)</text>
+</g>
+</svg>

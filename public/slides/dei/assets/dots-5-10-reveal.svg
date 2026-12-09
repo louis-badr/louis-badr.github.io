@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Two squares of dots: 5 on the left, 10 on the right">
+<rect width="900" height="470" fill="#ffffff"/>
+<rect x="40" y="20" width="380" height="380" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+<circle cx="323.0" cy="64.9" r="6" fill="#222222"/>
+<circle cx="240.2" cy="76.3" r="6" fill="#222222"/>
+<circle cx="108.0" cy="111.7" r="6" fill="#222222"/>
+<circle cx="294.2" cy="170.4" r="6" fill="#222222"/>
+<circle cx="282.4" cy="298.2" r="6" fill="#222222"/>
+<rect x="480" y="20" width="380" height="380" fill="#ffffff" stroke="#333333" stroke-width="3"/>
+<circle cx="633.5" cy="325.7" r="6" fill="#222222"/>
+<circle cx="545.8" cy="143.4" r="6" fill="#222222"/>
+<circle cx="571.0" cy="257.6" r="6" fill="#222222"/>
+<circle cx="509.2" cy="206.9" r="6" fill="#222222"/>
+<circle cx="601.2" cy="137.3" r="6" fill="#222222"/>
+<circle cx="525.9" cy="47.9" r="6" fill="#222222"/>
+<circle cx="711.4" cy="158.4" r="6" fill="#222222"/>
+<circle cx="498.3" cy="354.1" r="6" fill="#222222"/>
+<circle cx="727.9" cy="259.3" r="6" fill="#222222"/>
+<circle cx="786.6" cy="317.2" r="6" fill="#222222"/>
+<text x="230" y="448" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#333333" text-anchor="middle">5</text>
+<text x="670" y="448" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#178a3e" text-anchor="middle">10</text>
+</svg>

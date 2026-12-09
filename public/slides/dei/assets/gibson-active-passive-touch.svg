@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-label="Cookie cutters recognised: 49 % when pressed into the palm, 95 % when explored with the fingers">
+<rect width="900" height="460" fill="#ffffff"/>
+<line x1="120" y1="400.0" x2="860" y2="400.0" stroke="#666666" stroke-width="2"/>
+<text x="108" y="408.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">0 %</text>
+<line x1="120" y1="240.0" x2="860" y2="240.0" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="108" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">50 %</text>
+<line x1="120" y1="80.0" x2="860" y2="80.0" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="108" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">100 %</text>
+<path d="M170,400 V247.2 q0,-4 4,-4 H406 q4,0 4,4 V400 Z" fill="#d0d0d0"/>
+<text x="290.0" y="229.2" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#333333" text-anchor="middle">49 %</text>
+<text x="290.0" y="436" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#333333" text-anchor="middle">Pressed into the palm</text>
+<path d="M530,400 V100.0 q0,-4 4,-4 H766 q4,0 4,4 V400 Z" fill="#257de0"/>
+<text x="650.0" y="82.0" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="bold" fill="#333333" text-anchor="middle">95 %</text>
+<text x="650.0" y="436" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#333333" text-anchor="middle">Explored with the fingers</text>
+<text x="30" y="240.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle" transform="rotate(-90 30 240.0)">Shapes recognised</text>
+</svg>

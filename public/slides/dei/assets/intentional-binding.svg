@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-label="Intentional binding: when I act myself, my action and its outcome feel closer in time than they really are; when a machine moves me, they feel further apart">
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="450" y="42" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#333333" text-anchor="middle">Action</text>
+<line x1="450" y1="56" x2="450" y2="400" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="750" y="42" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#333333" text-anchor="middle">Outcome</text>
+<line x1="750" y1="56" x2="750" y2="400" stroke="#bbbbbb" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="40" y="118" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333">Real timing</text>
+<line x1="330" y1="110" x2="870" y2="110" stroke="#666666" stroke-width="2"/>
+<rect x="450" y="103" width="300" height="14" rx="4" fill="#888888" opacity="0.35"/>
+<circle cx="450" cy="110" r="11" fill="#888888" stroke="#ffffff" stroke-width="2"/>
+<circle cx="750" cy="110" r="11" fill="#888888" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="243" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333">Perceived: I act</text>
+<line x1="330" y1="235" x2="870" y2="235" stroke="#666666" stroke-width="2"/>
+<rect x="500" y="228" width="190" height="14" rx="4" fill="#257de0" opacity="0.35"/>
+<circle cx="500" cy="235" r="11" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="690" cy="235" r="11" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="595.0" y="277" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">Feels shorter</text>
+<text x="40" y="368" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333">Perceived: I am moved</text>
+<line x1="330" y1="360" x2="870" y2="360" stroke="#666666" stroke-width="2"/>
+<rect x="400" y="353" width="400" height="14" rx="4" fill="#f47230" opacity="0.35"/>
+<circle cx="400" cy="360" r="11" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="800" cy="360" r="11" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="600.0" y="402" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">Feels longer</text>
+<text x="870" y="430" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#666666" text-anchor="end">time →</text>
+</svg>

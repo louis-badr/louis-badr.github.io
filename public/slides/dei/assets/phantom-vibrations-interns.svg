@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Medical interns who felt phantom phone vibrations: 78 % before the internship, 96 % at 3 months, 93 % at 6 months, 81 % at 12 months, 50 % two weeks after">
+<rect width="900" height="470" fill="#ffffff"/>
+<line x1="90" y1="420.0" x2="870" y2="420.0" stroke="#666666" stroke-width="2"/>
+<text x="78" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">0 %</text>
+<line x1="90" y1="260.0" x2="870" y2="260.0" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="78" y="268.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">50 %</text>
+<line x1="90" y1="100.0" x2="870" y2="100.0" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="78" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="end">100 %</text>
+<path d="M120,420 V174.08 q0,-4 4,-4 H236 q4,0 4,4 V420 Z" fill="#d0d0d0"/>
+<text x="180.0" y="158.08" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="middle">78 %</text>
+<text x="180.0" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">Before</text>
+<path d="M276,420 V117.12 q0,-4 4,-4 H392 q4,0 4,4 V420 Z" fill="#257de0"/>
+<text x="336.0" y="101.12" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="middle">96 %</text>
+<text x="336.0" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">3 months</text>
+<path d="M432,420 V125.75999999999999 q0,-4 4,-4 H548 q4,0 4,4 V420 Z" fill="#257de0"/>
+<text x="492.0" y="109.75999999999999" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="middle">93 %</text>
+<text x="492.0" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">6 months</text>
+<path d="M588,420 V165.44 q0,-4 4,-4 H704 q4,0 4,4 V420 Z" fill="#257de0"/>
+<text x="648.0" y="149.44" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="middle">81 %</text>
+<text x="648.0" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">12 months</text>
+<path d="M744,420 V264.0 q0,-4 4,-4 H860 q4,0 4,4 V420 Z" fill="#d0d0d0"/>
+<text x="804.0" y="248.0" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#333333" text-anchor="middle">50 %</text>
+<text x="804.0" y="454" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#333333" text-anchor="middle">2 weeks after</text>
+<path d="M276,72.0 V62.0 H708 V72.0" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<text x="492.0" y="52.0" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#257de0" text-anchor="middle">During the internship</text>
+</svg>
