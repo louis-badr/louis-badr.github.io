@@ -34,11 +34,15 @@ let html = await readFile(outHtml, "utf8");
 
 // A <video> with data-youtube="ID?start=S&end=E" plays a local clip in the deck.
 // On the site, it becomes a YouTube embed, so the local clip is not published.
+// A <video controls> (a narrated video played on demand) keeps its sound and the player controls, does not autoplay and does not loop.
 html = html.replace(/<video\b[^>]*\bdata-youtube="([^"]+)"[^>]*>\s*<\/video>/g, (all, yt) => {
   const [id, query = ""] = yt.replaceAll("&amp;", "&").split("?");
   const params = new URLSearchParams(query);
-  for (const [k, v] of Object.entries({ autoplay: "1", mute: "1", controls: "0", rel: "0", playsinline: "1", enablejsapi: "1" })) params.set(k, v);
+  const onDemand = /\scontrols(?=[\s>=])/.test(all);
+  const player = onDemand ? { autoplay: "0", mute: "0", controls: "1" } : { autoplay: "1", mute: "1", controls: "0" };
+  for (const [k, v] of Object.entries({ ...player, rel: "0", playsinline: "1", enablejsapi: "1" })) params.set(k, v);
   const src = `https://www.youtube-nocookie.com/embed/${id}?${params.toString().replaceAll("&", "&amp;")}`;
+  if (onDemand) return `<iframe src="${src}" allow="encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${id}"></iframe>`;
   return `<iframe src="${src}" data-yt-start="${Number(params.get("start")) || 0}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="${id}"></iframe>`;
 });
 
