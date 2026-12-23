@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z1 file checker</title>
+<meta name="description" content="Checks .nc files for the Makera Z1 before cutting: 3D view on the machine bed, both sides of the part, collisions, time lost cutting air, and what to change to go faster.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0e5a63,#08282d);--panel:light-dark(#fff,#13191a);--ink:light-dark(#10201f,#eef4f3);--soft:light-dark(#e8efee,#223031);--mute:light-dark(#4f6160,#a3b5b4);--go:light-dark(#0e5a63,#7fd0d8);--stop:light-dark(#c8290d,#ff7a5c);--warn:light-dark(#8f5b00,#f0b44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Saira,"Avenir Next",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 370px;overflow:hidden}
+#stage{position:relative;overflow:hidden}
+#stage canvas{position:absolute;inset:0;display:block;touch-action:none;cursor:grab}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:24px;text-align:center;pointer-events:none}
+#now,#spot{position:absolute;left:16px;right:16px;color:#fff;text-align:center;pointer-events:none;font-weight:500}#now{top:14px}#spot{top:54px;font-weight:400}#now,#spot{width:fit-content;max-width:calc(100% - 32px);margin:auto;background:#08282dd9;border-radius:6px;padding:4px 12px}#now:empty,#spot:empty{display:none}
+#bar{position:absolute;left:16px;right:16px;bottom:14px;display:grid;gap:8px}
+#bar div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,.file{font:500 16px Saira,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover,.file:hover{background:var(--soft)}button[aria-pressed=true]{background:#ffd23e;color:#10201f}
+:focus-visible,.file:focus-within{outline:3px solid #ffd23e;outline-offset:2px}
+aside{background:var(--panel);padding:20px;overflow-y:auto}
+aside button,.file{background:var(--soft)}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px}h2{font-size:19px;margin:26px 0 8px}h3{font-size:16px;margin:16px 0 6px}
+p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.file{display:block;padding:8px 12px;min-height:60px}.file b{display:block}.file span{font-size:14px;color:var(--mute);overflow-wrap:anywhere;display:block;line-height:1.25}.file input{position:absolute;opacity:0;width:1px;height:1px}
+label{font-size:14px;color:var(--mute);display:block}.file.over{outline:3px dashed #ffd23e}
+select,input[type=text]{font:16px Saira,system-ui,sans-serif;height:44px;width:100%;border:1px solid var(--mute);border-radius:6px;background:var(--panel);color:var(--ink);padding:0 8px}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:#ffd23e}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--ink)}.sw input{width:20px;height:20px;margin:0;accent-color:#0e5a63}
+#verdict{font-size:24px;font-weight:700;line-height:1.15;margin:20px 0 8px}#verdict[data-l="2"]{color:var(--stop)}#verdict[data-l="1"]{color:var(--warn)}#verdict[data-l="0"]{color:var(--go)}
+ul,ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#strip{width:100%;height:10px;display:block;border-radius:2px;background:#0005}#lost p{margin:0 0 8px}#lost ul{margin-bottom:8px}#tips b{display:flex;justify-content:space-between;gap:10px;font-weight:500}#tips b u{text-decoration:none;white-space:nowrap;color:var(--warn);font-weight:700}#now.air{background:#ffb300;color:#10201f}
+#list button,#ops button,#tips button{width:100%;text-align:left;padding:9px 12px;height:auto}
+#list b{display:block;line-height:1.25}#list [data-l="2"] b{color:var(--stop)}#list [data-l="1"] b{color:var(--warn)}#list span,#ops span,#tips span{font-size:14px;font-weight:400;color:var(--mute);display:block;line-height:1.3}
+#ops b{display:flex;justify-content:space-between;gap:8px;font-weight:500}#ops i{display:flex;height:8px;margin:6px 0 4px;background:#1f7fe0;border-radius:2px;overflow:hidden}#ops i u{background:#ff5a1f;margin-left:auto}
+#ops [aria-current] button{outline:2px solid #ffb300}#ops .h{font-weight:700;margin-top:8px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 44px;gap:6px;margin-bottom:6px}.fx button{padding:0}.fx.one{grid-template-columns:minmax(0,1fr) 44px}.fx .d{grid-column:1/3}
+.fx span{align-self:center}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,52fr) minmax(0,48fr)}#bar{bottom:6px}#bar button,#bar select{padding:0 10px}#spot{top:50px;font-size:14px}aside{padding:16px}h1{font-size:28px}}
+#bar select{width:auto}
+</style>
+</head>
+<body>
+<main id="stage"><div id="msg">Loading…</div><div id="now"></div><div id="spot"></div>
+<div id="bar" hidden><canvas id="strip" height="10" aria-hidden="true"></canvas><input id="prog" type="range" min="0" max="1000" step="any" value="1000" aria-label="Progress">
+<div><button id="play">Play</button><select id="speed" aria-label="Playback speed"><option value="30">30×</option><option value="100" selected>100×</option><option value="400">400×</option></select><button id="gap">Next empty move</button><button id="s1" aria-pressed="false">Side 1</button><button id="s2" aria-pressed="false">Side 2</button><button id="v-q">3/4</button><button id="v-t">Top</button><button id="v-s">Side</button></div></div></main>
+<aside>
+<h1>Z1 file checker</h1>
+<p>Drop the .nc files from Makera Studio. Your files stay in this browser.</p>
+<div class="two"><label class="file" id="f1"><b>Side 1</b><span id="n1">Choose a file</span><input id="i1" type="file" accept=".nc,.gcode,.txt,.cnc"></label><label class="file" id="f2"><b>Side 2</b><span id="n2">Choose a file</span><input id="i2" type="file" accept=".nc,.gcode,.txt,.cnc"></label></div>
+<button id="clr" style="margin-top:8px;width:100%">Remove files</button>
+<div id="verdict" role="status"></div>
+<ul id="list"></ul>
+<div id="lost" hidden><h2>Where time is lost</h2><p id="sum"></p><ul id="tips"></ul><p>These savings are estimates and overlap a little. Change the settings in Makera Studio, then drop the new file here.</p></div>
+<h2>Operations</h2>
+<ol id="ops"></ol>
+<p id="leg"></p>
+<label class="sw"><input id="tp" type="checkbox">Show the path of this operation</label>
+<label class="sw"><input id="hd" type="checkbox" checked>Show the bed, clamps and pins</label>
+<h2>Plate</h2>
+<label>Plate<select id="stock"></select></label>
+<div class="three"><label>Width X<input id="w" type="text" inputmode="decimal"></label><label>Depth Y<input id="l" type="text" inputmode="decimal"></label><label>Thickness<input id="h" type="text" inputmode="decimal"></label></div>
+<label style="margin-top:8px">Lining up the two sides<select id="align"><option value="pins">Two 4 mm pins</option><option value="corner">Pushed into the L-bracket again</option></select></label>
+<div class="two"><label>Pin length<input id="pin" type="text" inputmode="decimal"></label><label>Cutter out of the collet<input id="stick" type="text" inputmode="decimal"></label></div>
+<div id="sides"></div>
+<h2>Move a whole file</h2>
+<p>To correct toolpaths that Studio put in the wrong place. The check above uses the moved file.</p>
+<div id="shift"></div><p id="said" role="status"></p>
+<h2>What it cannot see</h2>
+<p>It only knows the setup you enter here. It does not see a plate that slides, a clamp put elsewhere or a worn cutter. The collet nut is taken as 16 mm wide, and times leave out acceleration, probing and cutter changes.</p>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="core.js"></script>
+<script src="metal.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

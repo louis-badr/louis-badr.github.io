@@ -43,6 +43,12 @@ The script re-encodes a picture only when its original changes. After you change
 Commit `public/slides/<slug>/` and push to update the page.
 No page of the site links to these files, so visitors of the portfolio do not load them.
 
+### Z1 file checker
+
+`public/z1-checker/` is a plain page (no build step) at `/z1-checker/`.
+It checks `.nc` files for the Makera Z1 before cutting: 3D view, collisions, time lost cutting air.
+The files stay in the browser. No page of the site links to it.
+
 ## Structure
 
 - `src/layouts/Base.astro`: page shell, meta tags, blueprint background
