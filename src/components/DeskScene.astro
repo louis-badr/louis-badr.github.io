@@ -794,36 +794,42 @@ const courses = await Promise.all(
   @media (orientation: portrait) {
     .notebook {
       left: calc(var(--cm) * 1.5);
-      top: calc(var(--cm) * 1.2);
-      rotate: -1.5deg;
+      top: calc(var(--cm) * 1);
+      rotate: -1deg;
     }
 
     .desk-pen {
-      left: calc(var(--cm) * 18.9);
-      top: calc(var(--cm) * 15);
-      rotate: 0deg;
+      left: calc(var(--cm) * 18.6);
+      top: calc(var(--cm) * 14.8);
+      rotate: 1deg;
     }
 
     .prints {
-      left: calc(var(--cm) * 0.6);
-      top: calc(var(--cm) * 13.2);
+      left: calc(var(--cm) * 0.8);
+      top: calc(var(--cm) * 13.6);
     }
 
     /* Above the slides, in the strip under the notebook */
     .wip {
-      left: calc(var(--cm) * 1.4);
-      top: calc(var(--cm) * 2.6);
+      left: calc(var(--cm) * 1.8);
+      top: calc(var(--cm) * 2.4);
     }
 
     /* On the prints, in full view */
     .course {
-      left: calc(var(--cm) * 3.4);
-      top: calc(var(--cm) * 20.4);
+      left: calc(var(--cm) * 2.8);
+      top: calc(var(--cm) * 20.2);
       rotate: -2deg;
     }
 
+    .course-dei {
+      left: calc(var(--cm) * 2.5);
+      top: calc(var(--cm) * 19.6);
+      rotate: 1.5deg;
+    }
+
     .tape {
-      left: calc(var(--cm) * 1.2);
+      left: calc(var(--cm) * 4.5);
     }
   }
 </style>

@@ -25,7 +25,6 @@ const items = await Promise.all(
   title="Projects"
   description="Projects by Louis Badr: haptic devices, electronics, product design and metal casting."
   current="projects"
-  hideScrollbar
 >
   <ProjectDrawings slot="aside" />
   <h1 class="mb-6">Projects</h1>
@@ -33,7 +32,7 @@ const items = await Promise.all(
     {items.map(({ id, data, drawing, Content }) => (
       <article
         id={id}
-        class="project grid gap-x-8 gap-y-3 border-t border-line px-3 py-6 transition-colors md:grid-cols-[1fr_18rem] xl:grid-cols-1"
+        class="project -mx-3 grid gap-x-8 gap-y-3 border-t border-line px-3 py-6 transition-colors md:grid-cols-[1fr_18rem] xl:grid-cols-1"
       >
         <header class="flex items-baseline justify-between gap-4 md:col-span-2 xl:col-span-1">
           <h2>{data.title}</h2>

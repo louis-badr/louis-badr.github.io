@@ -34,25 +34,37 @@ const { title, description, current, hideScrollbar = false } = Astro.props;
     <TitleBlock current={current} class="shrink-0" />
   </div>
 
-  <nav aria-label="Sections" class="xl:hidden">
-    <ol class="flex flex-wrap font-plan">
-      <li class="border-t border-r border-line">
-        <a href="/" class="block px-3 py-2 text-sm text-accent">
+  <nav aria-label="Sections" class="shrink-0 xl:hidden">
+    <ol class="grid grid-cols-6 font-plan sm:grid-cols-5">
+      <li class="col-span-2 border-t border-r border-line sm:col-span-1">
+        <a
+          href="/"
+          class="flex min-h-11 items-center justify-center px-2 py-2 text-base text-accent transition-colors hover:bg-accent/10"
+        >
           Home
         </a>
       </li>
       {sections.map((s, i) => (
-        <li class="border-t border-r border-line">
+        <li
+          class:list={[
+            "border-t border-line",
+            i < 2
+              ? "col-span-2 sm:col-span-1"
+              : "col-span-3 sm:col-span-1",
+            i !== 1 && i !== 3 && "border-r",
+            i === 1 && "sm:border-r",
+          ]}
+        >
           <a
             href={s.href}
             class:list={[
-              "flex items-baseline gap-1.5 px-3 py-2 text-sm",
-              s.id === current && "text-accent",
+              "flex min-h-11 items-center justify-center gap-1.5 px-2 py-2 text-base transition-colors hover:bg-accent/10",
+              s.id === current && "bg-accent/10 text-accent",
             ]}
             aria-current={s.id === current ? "page" : undefined}
           >
-            <span class="text-xs text-accent">{i + 1}</span>
-            {s.name}
+            <span class="text-sm text-accent">{i + 1}</span>
+            <span>{s.name}</span>
           </a>
         </li>
       ))}

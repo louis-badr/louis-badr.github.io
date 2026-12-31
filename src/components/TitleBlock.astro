@@ -38,7 +38,7 @@ const issued = new Date().toLocaleDateString("en-GB", {
 
 <div
   class:list={[
-    "corner flex w-full flex-col font-plan md:w-[38rem] xl:w-[42rem]",
+    "corner flex flex-col font-plan md:w-[38rem] xl:w-[42rem]",
     className,
   ]}
 >
@@ -125,10 +125,6 @@ const issued = new Date().toLocaleDateString("en-GB", {
     border-left: var(--line);
   }
 
-  .row > span + span {
-    border-left: var(--line);
-  }
-
   .row > span.text-left {
     justify-content: flex-start;
   }
@@ -161,7 +157,7 @@ const issued = new Date().toLocaleDateString("en-GB", {
 
   .title-block {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr auto;
     grid-template-areas:
       "title rev"
       "logos logos"
@@ -223,6 +219,7 @@ const issued = new Date().toLocaleDateString("en-GB", {
     grid-area: rev;
     padding-block: 0.45rem;
     border-bottom: var(--line);
+    white-space: nowrap;
   }
   /* An empty strut as tall as the title text: the cell's baseline then
      sits at the same height as the title's */
@@ -236,40 +233,54 @@ const issued = new Date().toLocaleDateString("en-GB", {
   }
   .area-date {
     grid-area: date;
+    white-space: nowrap;
   }
   .area-sheet {
     grid-area: sheet;
+    white-space: nowrap;
   }
   .area-drawn {
     grid-area: drawn;
   }
 
-  /* Logos in a row, sitting on a common baseline: across the block on
-     phones, in their own cell on the left otherwise */
+  /* Logos in a row, optically centred: evenly spaced across the block on
+     phones, centred in their own cell on the left otherwise */
   .area-logos {
     grid-area: logos;
     align-items: center;
-    justify-content: center;
+    justify-content: space-evenly;
     gap: 1rem;
-    padding: 0.6rem;
+    padding: 0.75rem 0.6rem;
   }
 
   @media (min-width: 768px) {
     .area-logos {
+      justify-content: center;
+      padding: 0.6rem;
       border-right: var(--line);
       border-bottom: 0;
     }
+  }
+
+  .logos li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .logos :global(svg) {
     display: block;
     width: auto;
     height: 2.6rem;
+    aspect-ratio: 32 / 33;
   }
   .logos .logo-mpi :global(svg) {
     height: 2.8rem;
+    aspect-ratio: 1 / 1;
   }
   .logos .logo-uga :global(svg) {
     height: 1.7rem;
+    aspect-ratio: 150.6 / 60;
+    transform: translateY(0.15rem);
   }
 </style>
