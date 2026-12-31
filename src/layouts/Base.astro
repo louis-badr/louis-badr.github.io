@@ -57,6 +57,17 @@ const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta name="twitter:card" content="summary" />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="25cdf891-2e8b-462f-8d27-f63f1f071270"
+          data-domains="louis-badr.fr"
+        />
+      )
+    }
     <script is:inline define:vars={{ surface }}>
       // Tell the page transition whether the sheet slides away or comes back
       // (see the view transition rules in styles/global.css).

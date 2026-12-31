@@ -70,6 +70,12 @@ if (html.includes("data-yt-start=")) {
 // The speaker notes (HTML comments in the deck) are for the presenter only: they are not published.
 html = html.replace(/<div class="bespoke-marp-note"[^>]*>[\s\S]*?<\/div>/g, "");
 
+// Analytics (cookie-free, active only on louis-badr.fr).
+html = html.replace(
+  /<\/head>/i,
+  '<script defer src="https://cloud.umami.is/script.js" data-website-id="25cdf891-2e8b-462f-8d27-f63f1f071270" data-domains="louis-badr.fr"></script></head>',
+);
+
 // Relative references in src="", href="" and url(). Marp writes quotes in style attributes as &quot;.
 const REF = /((?:src|href)=")([^"]+)(")|(url\((?:&quot;|["'])?)([^"')&]+)((?:&quot;|["'])?\))/g;
 const isLocal = (ref) => !/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(ref);

@@ -1,0 +1,116 @@
+---
+const title = "CV • Louis Badr";
+const canonicalURL = new URL("/cv/", Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content="Curriculum Vitae of Louis Badr." />
+    <meta name="author" content="Louis Badr" />
+    <meta name="theme-color" content="#12183b" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="25cdf891-2e8b-462f-8d27-f63f1f071270"
+          data-domains="louis-badr.fr"
+        />
+      )
+    }
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #12183b;
+        color: #f2f2f2;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid rgb(255 255 255 / 0.15);
+        font-size: 0.9rem;
+      }
+      header a {
+        color: #f2f2f2;
+        text-decoration: none;
+      }
+      header a:hover {
+        text-decoration: underline;
+      }
+      .actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .btn {
+        padding: 0.3rem 0.75rem;
+        border: 1px solid rgb(255 255 255 / 0.35);
+        border-radius: 3px;
+      }
+      .btn:hover {
+        background: rgb(255 255 255 / 0.1);
+        text-decoration: none;
+      }
+      object {
+        flex: 1;
+        width: 100%;
+        border: 0;
+      }
+      .fallback {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        padding: 2rem;
+        text-align: center;
+      }
+      .fallback a {
+        color: #f2f2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">Louis Badr</a>
+      <div class="actions">
+        <a href="/cv.pdf" data-umami-event="cv-open">Open PDF</a>
+        <a
+          href="/cv.pdf"
+          download="Louis-Badr-CV.pdf"
+          class="btn"
+          data-umami-event="cv-download"
+        >
+          Download
+        </a>
+      </div>
+    </header>
+    <object data="/cv.pdf" type="application/pdf" aria-label="Louis Badr CV">
+      <div class="fallback">
+        <p>
+          Unable to display the PDF inline.{" "}
+          <a href="/cv.pdf" data-umami-event="cv-open">Open CV (PDF)</a>.
+        </p>
+      </div>
+    </object>
+  </body>
+</html>
